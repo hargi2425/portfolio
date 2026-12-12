@@ -44,7 +44,7 @@ const others = projects.filter(p => !p.featured)
 <style scoped>
 .alt { background: var(--surface); border-block: 1px solid var(--border); }
 .alt .card { background: var(--bg); box-shadow: none; }
-.featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+.featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
 .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
 .project { display: flex; flex-direction: column; }
 .project h3 { font-size: 1.2rem; margin-bottom: 12px; }

@@ -63,6 +63,18 @@ export const projects = [
       'Integrated the OpenAI API into AI-powered workflow and chatbot features, and the Google Gemini API into an AI question-and-answer form.',
     ],
   },
+    {
+    name: 'AI Form Builder',
+    kind: 'Personal Project',
+    featured: true,
+    link: 'https://ai-form-builder-gray.vercel.app/',
+    stack: ['Vue 3', 'Google Gemini API', 'Zod', 'Vercel'],
+    points: [
+      'Generate and edit forms from plain-English prompts with Google Gemini, including field types, options, layout and validation rules, with undo for every AI change.',
+      'Drag-and-drop editor with 12 field types, a live preview with working validation, 100-step undo/redo and localStorage autosave.',
+      'Export to JSON schema or a standalone Vue 3 component, Zod-checked schema import, full keyboard support and light/dark themes.',
+    ],
+  },
   {
     name: 'Hotel Booking & Reservation System',
     kind: 'Confidential Client',
