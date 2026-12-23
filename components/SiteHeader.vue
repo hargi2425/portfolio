@@ -3,81 +3,77 @@ import { profile } from '~/data/profile'
 
 const open = ref(false)
 const links = [
+  { href: '#work', label: 'Work' },
+  { href: '#ai', label: 'AI' },
   { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
 ]
+
+// Highlight the section being read
+const current = ref('')
+let watcher: IntersectionObserver | undefined
+onMounted(() => {
+  watcher = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) current.value = `#${e.target.id}`
+      else if (current.value === `#${e.target.id}`) current.value = ''
+    }
+  }, { rootMargin: '-45% 0px -54% 0px' })
+  for (const l of links) {
+    const el = document.querySelector(l.href)
+    if (el) watcher.observe(el)
+  }
+})
+onBeforeUnmount(() => watcher?.disconnect())
 </script>
 
 <template>
-  <header class="header">
-    <div class="container bar">
-      <a href="#top" class="brand" @click="open = false">{{ profile.name }}</a>
+  <header class="header" @keydown.esc="open = false">
+    <div class="wrap bar">
+      <a href="#top" class="brand" @click="open = false">
+        <img src="/favicon.svg" alt="" width="28" height="28">{{ profile.name }}
+      </a>
 
-      <button
-        class="menu-btn"
-        :aria-expanded="open"
-        aria-controls="site-nav"
-        aria-label="Toggle navigation"
-        @click="open = !open"
-      >
-        <span /><span /><span />
+      <button type="button" class="btn menu-btn" :aria-expanded="open" aria-controls="site-nav" @click="open = !open">
+        {{ open ? 'Close' : 'Menu' }}
       </button>
 
       <nav id="site-nav" class="nav" :class="{ open }" aria-label="Main">
-        <a v-for="l in links" :key="l.href" :href="l.href" @click="open = false">{{ l.label }}</a>
-        <a class="btn btn-primary nav-cta" :href="profile.resumeFile" download>Resume</a>
+        <a
+          v-for="l in links"
+          :key="l.href"
+          :href="l.href"
+          class="link"
+          :aria-current="current === l.href ? 'location' : undefined"
+          @click="open = false"
+        >{{ l.label }}</a>
+        <a class="btn resume" :href="profile.resumeFile" download><AppIcon name="download" class="down" />Resume</a>
       </nav>
     </div>
   </header>
 </template>
 
 <style scoped>
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: saturate(180%) blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { font-weight: 700; font-size: 1.1rem; color: var(--text); }
-.brand:hover { text-decoration: none; color: var(--accent); }
-.nav { display: flex; align-items: center; gap: 24px; }
-.nav a:not(.btn) { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
-.nav a:not(.btn):hover { color: var(--accent); text-decoration: none; }
-.nav-cta { padding: 8px 16px; }
-.menu-btn { display: none; }
+.header { position: sticky; top: 0; z-index: 50; padding-inline: var(--gutter); background: rgb(10 13 18 / 0.86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 11px; min-height: 44px; color: var(--ink); font-weight: 650; font-size: 1.08rem; text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 2px; }
+.link { padding: 9px 13px; border-radius: 8px; color: var(--muted); font-size: 0.98rem; text-decoration: none; transition: color 0.2s, background 0.2s; }
+.link:hover, .link[aria-current] { color: var(--ink); }
+.link[aria-current] { background: var(--panel-2); }
+.resume { min-height: 42px; margin-left: 12px; padding: 6px 16px; }
+.menu-btn { display: none; min-height: 44px; padding: 6px 16px; }
 
-@media (max-width: 760px) {
-  .menu-btn {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    background: none;
-    border: 0;
-    padding: 10px;
-    cursor: pointer;
-  }
-  .menu-btn span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex; }
   .nav {
-    display: none;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding: 12px 20px 20px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch;
+    padding: 10px var(--gutter) 24px; background: var(--bg); border-bottom: 1px solid var(--line-strong); box-shadow: 0 30px 40px rgb(0 0 0 / 0.5);
   }
   .nav.open { display: flex; }
-  .nav a:not(.btn) { padding: 10px 0; }
-  .nav-cta { justify-content: center; margin-top: 8px; }
+  .link { padding: 12px; font-size: 1.1rem; }
+  .resume { min-height: 48px; margin: 12px 0 0; }
 }
 </style>

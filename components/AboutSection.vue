@@ -1,46 +1,33 @@
 <script setup lang="ts">
-import { about, education } from '~/data/profile'
-
-const aiPoints = [
-  'OpenAI API integration for AI-powered workflow and chatbot features',
-  'Google Gemini API: an AI question-and-answer form, and translation of hotel room content',
-  'Prompt engineering and prompt optimization',
-  'Translation caching to avoid repeated API calls',
-]
+import { about, strengths } from '~/data/profile'
 </script>
 
 <template>
-  <section id="about" class="section">
-    <div class="container grid">
-      <div>
-        <span class="eyebrow">About</span>
-        <h2 class="section-title">Frontend first, full stack when it counts</h2>
-        <p v-for="(p, i) in about" :key="i" class="para">{{ p }}</p>
-        <p class="edu">
-          <strong>{{ education.degree }}</strong><br>
-          {{ education.school }} · {{ education.period }}
-        </p>
+  <section id="about" class="band">
+    <div class="wrap grid">
+      <div class="intro">
+        <h2>Strong on the frontend, comfortable across the stack</h2>
+        <p v-for="p in about" :key="p" class="lead">{{ p }}</p>
       </div>
-
-      <aside class="card ai" aria-labelledby="ai-title">
-        <h3 id="ai-title">Practical AI integration</h3>
-        <p class="ai-lead">An added strength on top of my frontend work — AI features shipped inside real products.</p>
-        <ul class="list">
-          <li v-for="a in aiPoints" :key="a">{{ a }}</li>
-        </ul>
-      </aside>
+      <ul class="strengths" aria-label="Engineering strengths">
+        <li v-for="s in strengths" :key="s.title" class="reveal">
+          <AppIcon :name="s.icon" />
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
 
 <style scoped>
-.grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
-.para { color: var(--muted); margin: 16px 0 0; }
-.edu { margin-top: 24px; font-size: 0.95rem; color: var(--muted); }
-.edu strong { color: var(--text); }
-.ai { border-top: 4px solid var(--accent); }
-.ai h3 { font-size: 1.15rem; margin-bottom: 6px; }
-.ai-lead { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 84px); align-items: start; }
+.strengths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 36px; }
+.strengths .icon { width: 26px; height: 26px; color: var(--accent); }
+h3 { margin: 10px 0 6px; font-size: 1.15rem; }
+.strengths p { color: var(--muted); font-size: 1rem; }
 
-@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+@media (min-width: 1001px) { .intro { position: sticky; top: 108px; } }
+@media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .strengths { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 </style>

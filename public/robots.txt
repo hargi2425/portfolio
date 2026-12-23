@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hargivara.vercel.app/sitemap.xml

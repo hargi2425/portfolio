@@ -1,120 +1,80 @@
 :root {
-  --bg: #f7f8fb;
-  --surface: #ffffff;
-  --text: #1b2230;
-  --muted: #5b6577;
-  --border: #e3e7ef;
-  --accent: #1f3a8a;
-  --accent-strong: #172c6b;
-  --accent-soft: #e8edfb;
-  --chip-bg: #eef1f7;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 16px rgba(16, 24, 40, 0.06);
-  --radius: 14px;
-  --max: 1080px;
-  color-scheme: light;
+  color-scheme: dark;
+  --bg: #0a0d12;
+  --panel: #11161e;
+  --panel-2: #19212b;
+  --line: #242e3a;
+  --line-strong: #3a4858;
+  --ink: #f0f4f8;
+  --muted: #a3b0bf;
+  --accent: #7cc8f5;
+  --accent-soft: #14293a;
+  --warm: #ffb27a;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 24px 60px rgb(0 0 0 / 0.45);
+  --radius: 16px;
+  --gutter: max(5vw, 18px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e131c;
-    --surface: #151c28;
-    --text: #e6eaf2;
-    --muted: #9aa5b8;
-    --border: #263042;
-    --accent: #8aa8ff;
-    --accent-strong: #b3c6ff;
-    --accent-soft: #1b2640;
-    --chip-bg: #1d2636;
-    --shadow: none;
-    color-scheme: dark;
-  }
-}
-
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; background: var(--bg); }
 
 body {
   margin: 0;
-  font-family: Inter, 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--text);
+  font: 17px/1.6 'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
   background: var(--bg);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; letter-spacing: -0.02em; font-weight: 600; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -0.03em; }
+h3 { font-size: 1.35rem; }
+::selection { background: var(--accent); color: #06202f; }
+
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-h1, h2, h3 { line-height: 1.2; margin: 0; }
+.wrap { max-width: 1160px; margin-inline: auto; }
+.band { padding: clamp(56px, 8vw, 104px) var(--gutter); }
+.lead { max-width: 40em; margin-top: 14px; font-size: 1.12rem; color: var(--muted); }
 
-.container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
-
-.section { padding: 72px 0; }
-.section-title { font-size: 1.75rem; margin-bottom: 8px; }
-.section-lead { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
-.eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 24px;
-}
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
-.chip {
-  font-size: 0.85rem;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--chip-bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: border-color 0.2s, background 0.2s; }
+.card:hover { border-color: var(--line-strong); }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 20px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 48px; padding: 10px 20px; border: 1px solid var(--line-strong); border-radius: 10px;
+  background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
 }
-.btn:hover { text-decoration: none; transform: translateY(-1px); }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-strong); }
-@media (prefers-color-scheme: dark) { .btn-primary { color: #0e131c; } }
-.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn:hover { background: var(--panel-2); border-color: #56687c; }
+.btn-main { background: var(--ink); border-color: var(--ink); color: #0a0d12; }
+.btn-main:hover { background: var(--accent); border-color: var(--accent); }
+.btn .icon { transition: transform 0.2s; }
+.btn:hover .icon { transform: translateX(2px); }
+.btn:hover .icon.down { transform: translateY(2px); }
 
-.list { margin: 0; padding-left: 20px; }
-.list li { margin-bottom: 6px; }
-.list li::marker { color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { padding: 3px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-2); color: #ccd6e0; font-size: 0.88rem; }
 
-@media (max-width: 640px) {
-  .section { padding: 52px 0; }
-  .section-title { font-size: 1.5rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
+
+/* Sections ease in as they scroll into view. Pure CSS, so nothing is hidden if it isn't supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@keyframes reveal { from { opacity: 0.25; transform: translateY(26px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
-  .btn:hover { transform: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

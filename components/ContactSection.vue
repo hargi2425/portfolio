@@ -1,60 +1,49 @@
 <script setup lang="ts">
 import { profile } from '~/data/profile'
 
-const links = computed(() =>
-  [
-    { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
-    { label: 'LinkedIn', value: profile.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: profile.linkedin },
-    profile.github ? { label: 'GitHub', value: profile.github.replace(/^https?:\/\//, ''), href: profile.github } : null,
-  ].filter(Boolean) as { label: string, value: string, href: string }[],
-)
+const copied = ref(false)
+const failed = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+
+async function copyEmail() {
+  clearTimeout(timer)
+  try {
+    await navigator.clipboard.writeText(profile.email)
+    copied.value = true
+    timer = setTimeout(() => { copied.value = false }, 2500)
+  }
+  catch { failed.value = true }
+}
+onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="card box">
-        <div>
-          <span class="eyebrow">Contact</span>
-          <h2 class="section-title">Let’s work together</h2>
-          <p class="lead">
-            I’m looking for remote Frontend, Vue.js, React or Full Stack roles at product companies, SaaS teams and growing startups.
-            {{ profile.location }} · {{ profile.availability }}.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" :href="`mailto:${profile.email}`">Email me</a>
-            <a class="btn btn-ghost" :href="profile.resumeFile" download>Download Resume</a>
-          </div>
-        </div>
+  <section id="contact" class="band contact">
+    <div class="wrap">
+      <h2>Looking for a full stack developer?</h2>
+      <p class="lead">I’m open to remote roles in India with product companies, SaaS teams and startups. Email is the quickest way to reach me.</p>
 
-        <ul class="links">
-          <li v-for="l in links" :key="l.label">
-            <span class="label">{{ l.label }}</span>
-            <a :href="l.href" :target="l.href.startsWith('http') ? '_blank' : undefined" rel="noopener">{{ l.value }}</a>
-          </li>
-        </ul>
+      <p class="mail">
+        <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
+        <button type="button" class="btn" @click="copyEmail"><AppIcon :name="copied ? 'check' : 'copy'" />{{ copied ? 'Copied' : 'Copy' }}</button>
+      </p>
+      <p class="sr-only" role="status">{{ copied ? 'Email address copied' : failed ? 'Copy didn’t work. Select the address instead.' : '' }}</p>
+
+      <div class="actions">
+        <a class="btn btn-main" :href="`mailto:${profile.email}`"><AppIcon name="mail" />Email me</a>
+        <a class="btn" :href="profile.linkedin" target="_blank" rel="noopener">LinkedIn<AppIcon name="external" /></a>
+        <a class="btn" :href="profile.github" target="_blank" rel="noopener">GitHub<AppIcon name="external" /></a>
+        <a class="btn" :href="profile.resumeFile" download><AppIcon name="download" class="down" />Resume</a>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.box {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 32px;
-  align-items: center;
-  padding: 40px;
-  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%);
-}
-.lead { color: var(--muted); margin: 12px 0 24px; max-width: 560px; }
+.contact { background: radial-gradient(70% 110% at 20% 100%, #17405e 0%, rgb(15 37 55 / 0.5) 50%, transparent 100%); border-top: 1px solid var(--line); }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 34px 0 30px; }
+.mail a { color: var(--ink); font-size: clamp(1.4rem, 4.2vw, 2.9rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.mail a:hover { color: var(--accent); }
+.mail .btn { min-height: 44px; padding: 6px 16px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.links { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.links li { display: flex; flex-direction: column; }
-.label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.links a { font-weight: 500; word-break: break-word; }
-
-@media (max-width: 760px) {
-  .box { grid-template-columns: 1fr; padding: 28px; }
-}
 </style>
