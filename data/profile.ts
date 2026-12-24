@@ -1,17 +1,16 @@
 // All site content lives here. Edit this file to update the portfolio.
 // No component changes are needed for text, links, skills or projects.
-import type { IconName } from '~/utils/icons'
 
 export const siteUrl = 'https://hargivara.vercel.app'
 
 export const profile = {
   name: 'Hargi Vara',
   role: 'Full Stack Developer',
-  headline: 'Full stack developer for SaaS products, from React and Vue to Node.js.',
+  headline: 'Web apps and AI tools that feel simple to use.',
   tagline:
-    'I’ve spent nearly 5 years building dashboards, booking flows, real-time tools and mobile apps, along with the APIs and databases behind them.',
+    'I’m Hargi, a full stack developer with nearly 5 years of experience. I design the screens, write the code and put it online.',
   location: 'Anand, Gujarat, India',
-  availability: 'Open to remote roles in India',
+  availability: 'I’m open to new work, remote from India',
   email: 'hargivara2001@gmail.com',
   linkedin: 'https://linkedin.com/in/hargi-vara-37a2a7236',
   github: 'https://github.com/hargi2425',
@@ -19,26 +18,9 @@ export const profile = {
   resumeFile: '/Hargi_resume.pdf',
 }
 
-/** The 10-second summary under the hero. */
-export const snapshot = [
-  { label: 'Experience', value: 'Nearly 5 years', note: 'Web, mobile and backend' },
-  { label: 'React.js', value: '3+ years', note: 'With Vue 3, Nuxt and Next.js' },
-  { label: 'Backend', value: 'Node.js', note: 'REST APIs, SQL and MongoDB' },
-  { label: 'AI', value: 'OpenAI and Gemini', note: 'Built into real products' },
-]
-
 export const about = [
-  'I’m a full stack developer from Gujarat with a strong frontend focus. At Alian Software I built a large part of the frontend of AlianHub, a SaaS platform for CRM, project management, finance and content.',
-  'I like owning a feature all the way through: the database schema, the API, the state, and the small details that make a screen easy to use.',
-]
-
-export const strengths: { icon: IconName, title: string, text: string }[] = [
-  { icon: 'layers', title: 'Full feature ownership', text: 'Schema, API, interface and release, across CRM, booking and inventory products.' },
-  { icon: 'bolt', title: 'Real-time interfaces', text: 'Group chat, live board updates and push notifications with Socket.IO and Firebase.' },
-  { icon: 'gauge', title: 'Performance', text: 'Lazy loading, code splitting, pagination and faster database queries for large data sets.' },
-  { icon: 'shield', title: 'Secure access', text: 'JWT sign-in, session management and role-based permissions for admins and users.' },
-  { icon: 'users', title: 'Mentoring', text: 'Guided 4 junior developers and led code reviews across client projects.' },
-  { icon: 'phone', title: 'Web and mobile', text: 'React Native apps for iOS and Android that share the same Node.js APIs.' },
+  'I’m a full stack developer from Anand, Gujarat. At Alian Software I built products for international clients, led code reviews and mentored 4 junior developers.',
+  'I like owning a feature all the way through: the screen people use, the API behind it and the database underneath.',
 ]
 
 export const experience = {
@@ -47,14 +29,6 @@ export const experience = {
   location: 'Anand, Gujarat, India',
   period: 'April 2022 to December 2026',
   summary: 'Built SaaS, web and mobile products for international clients in an 8-member Agile team.',
-  groups: [
-    { title: 'Frontend', text: 'React and Vue 3 applications with reusable components, managed state and responsive layouts.' },
-    { title: 'Backend', text: 'Node.js and Express REST APIs, with authentication, role-based access and third-party integrations.' },
-    { title: 'Data', text: 'Schema design and query work across MongoDB, PostgreSQL and MySQL, using Prisma where it fits.' },
-    { title: 'Mobile', text: 'React Native apps for iOS and Android, with chat, push notifications, location and camera features.' },
-    { title: 'AI', text: 'OpenAI and Gemini features inside client products, from chatbots to translation.' },
-    { title: 'Team', text: 'Led code reviews, mentored 4 junior developers and shipped through GitHub Actions and Vercel.' },
-  ],
 }
 
 export const education = {
@@ -63,13 +37,12 @@ export const education = {
   period: '2018 to 2022',
 }
 
-export const skills: { group: string, icon: IconName, items: string[] }[] = [
-  { group: 'Frontend', icon: 'window', items: ['React.js', 'Next.js', 'Vue.js 3', 'Nuxt.js', 'TypeScript', 'JavaScript', 'Redux', 'Pinia', 'Vuex', 'Tailwind CSS'] },
-  { group: 'Backend', icon: 'server', items: ['Node.js', 'Express.js', 'REST APIs', 'GraphQL', 'Socket.IO', 'JWT', 'Role-based access'] },
-  { group: 'Databases', icon: 'database', items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Prisma', 'Firebase'] },
-  { group: 'Mobile', icon: 'phone', items: ['React Native', 'Expo', 'Push notifications'] },
-  { group: 'AI', icon: 'spark', items: ['OpenAI API', 'Google Gemini API', 'Prompt engineering', 'AI chatbots', 'AI translation', 'Caching'] },
-  { group: 'Delivery', icon: 'branch', items: ['Git', 'GitHub Actions', 'Vercel', 'Postman', 'Claude Code', 'GitHub Copilot', 'Cursor'] },
+export const skills: { group: string, items: string[] }[] = [
+  { group: 'Frontend', items: ['React', 'Next.js', 'Vue 3', 'Nuxt', 'TypeScript', 'Tailwind CSS'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'GraphQL', 'Socket.IO'] },
+  { group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Prisma', 'Firebase'] },
+  { group: 'Mobile', items: ['React Native', 'Expo'] },
+  { group: 'AI', items: ['OpenAI', 'Google Gemini', 'document search', 'prompt engineering'] },
 ]
 
 export interface Project {
@@ -79,15 +52,12 @@ export interface Project {
   /** What Hargi built */
   contributions: string[]
   stack: string[]
-  /** Picture drawn in ProjectVisual.vue. Projects without one get a compact card. */
-  visual?: 'saas' | 'chat' | 'hotel' | 'stock'
 }
 
 export const projects: Project[] = [
   {
     name: 'AlianHub',
     kind: 'B2B SaaS platform',
-    visual: 'saas',
     summary: 'One platform for CRM, project management, finance and content, used by international enterprise clients.',
     contributions: [
       'Built frontend modules for CRM, project management, finance and CMS',
@@ -100,7 +70,6 @@ export const projects: Project[] = [
   {
     name: 'Social travel app',
     kind: 'iOS and Android',
-    visual: 'chat',
     summary: 'Helps travellers find each other, form communities and plan trips together.',
     contributions: [
       'Built real-time one-to-one and group chat',
@@ -112,7 +81,6 @@ export const projects: Project[] = [
   {
     name: 'Hotel booking and reservation system',
     kind: 'Confidential client',
-    visual: 'hotel',
     summary: 'A complete booking flow, from room search and availability to a confirmed reservation.',
     contributions: [
       'Developed the booking flow in Nuxt.js',
@@ -124,7 +92,6 @@ export const projects: Project[] = [
   {
     name: 'Inventory management system',
     kind: 'Web and mobile',
-    visual: 'stock',
     summary: 'Tracks stock across warehouses, distributors and stores, from sales order to delivery.',
     contributions: [
       'Developed stock ledger, balance, reconciliation and sales order APIs',
@@ -150,25 +117,53 @@ export const projects: Project[] = [
   },
 ]
 
-/** The personal project shown at the top of the AI section. */
-export const formBuilder = {
-  name: 'AI Form Builder',
-  summary: 'Describe a form in plain English and get a working one. Edit it by drag and drop, or ask the AI to change it.',
-  image: '/work/form-builder.webp',
-  imageAlt: 'AI Form Builder editing an event registration form, with field types on the left and form settings on the right',
-  live: 'https://ai-form-builder-gray.vercel.app',
-  code: 'https://github.com/hargi2425/ai-form-builder',
-  steps: [
-    { title: 'Describe', text: 'A visitor types what they need. The API key stays on the server.' },
-    { title: 'Generate', text: 'Gemini returns structured JSON, limited to the 12 supported field types.' },
-    { title: 'Validate', text: 'Zod checks every response, and anything invalid is repaired or dropped.' },
-    { title: 'Edit and export', text: 'Undo any AI change, preview the form, then export JSON or a Vue component.' },
-  ],
-  stack: ['Nuxt 3', 'Vue 3', 'TypeScript', 'Pinia', 'Gemini API', 'Zod'],
+export interface Product {
+  /** Also the file name of the screenshots in public/work: id.webp and id-phone.webp */
+  id: string
+  name: string
+  summary: string
+  stack: string
+  alt: string
+  /** Background behind the screenshot */
+  surface: string
+  /** Leave out until it is online */
+  live?: string
+  code?: string
 }
 
-export const aiWork: { icon: IconName, title: string, where: string, text: string }[] = [
-  { icon: 'chat', title: 'Chatbot and workflows', where: 'AlianHub, OpenAI API', text: 'AI chatbot and workflow features, including writing and refining the prompts behind them.' },
-  { icon: 'spark', title: 'Question and answer', where: 'AlianHub, Gemini API', text: 'A form where people submit questions and receive AI-generated answers.' },
-  { icon: 'globe', title: 'Translation with caching', where: 'Hotel booking, Gemini API', text: 'Translates hotel room content once, then reuses it instead of paying for the same call again.' },
+export const products: Product[] = [
+  {
+    id: 'citewell',
+    name: 'Citewell',
+    summary: 'An AI support assistant that answers from a business’s own documents, and shows the exact sentence it used.',
+    stack: 'Next.js, TypeScript, PostgreSQL, Google Gemini',
+    alt: 'Citewell answering a question about returning a bike, with a line to the highlighted sentence in the returns document',
+    surface: 'var(--glow)',
+    live: 'https://ai-support-assistant-red.vercel.app',
+    code: 'https://github.com/hargi2425/ai-support-assistant',
+  },
+  {
+    id: 'form-builder',
+    name: 'AI Form Builder',
+    summary: 'Describe the form you need in plain English and get a working one in seconds.',
+    stack: 'Nuxt, Vue 3, TypeScript, Google Gemini',
+    alt: 'AI Form Builder editing a contact form, with field types on the left and form settings on the right',
+    surface: '#e7e5fa',
+    live: 'https://ai-form-builder-gray.vercel.app',
+    code: 'https://github.com/hargi2425/ai-form-builder',
+  },
+]
+
+export const services = [
+  { name: 'SaaS dashboards', text: 'CRM, reports, task boards and user roles, with live updates for the whole team.', proof: 'AlianHub, inventory system' },
+  { name: 'AI assistants', text: 'Chatbots, document search and smart forms that use your own content.', proof: 'Citewell, AI Form Builder, AlianHub' },
+  { name: 'Booking systems', text: 'Services, staff, calendars and reservations, for appointments or rooms.', proof: 'Hotel booking, Tutorline' },
+  { name: 'Mobile apps', text: 'One app for iPhone and Android, with chat, notifications, camera and location.', proof: 'Social travel app, inventory app' },
+]
+
+export const steps = [
+  { name: 'Talk', text: 'You tell me the problem, who it’s for and what matters most.' },
+  { name: 'Plan', text: 'I send you the screens, the features and a timeline in writing.' },
+  { name: 'Build', text: 'You see working screens as they’re ready, so changes are easy.' },
+  { name: 'Launch', text: 'I test it on phone and desktop, put it online and hand over the code.' },
 ]

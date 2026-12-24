@@ -1,7 +1,7 @@
 import { profile, siteUrl, skills } from './data/profile'
 
 const title = 'Hargi Vara, Full Stack Developer (React, Vue, Node.js)'
-const description = 'Full stack developer in Gujarat, India with nearly 5 years of experience building SaaS products with React, Vue 3, Node.js and AI APIs. Open to remote roles.'
+const description = 'I build web apps and AI tools for businesses: SaaS dashboards, booking systems, AI assistants and mobile apps. Full stack developer in Gujarat, India.'
 
 const person = {
   '@context': 'https://schema.org',
@@ -19,7 +19,7 @@ const person = {
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
-  css: ['@fontsource-variable/hanken-grotesk/index.css', '~/assets/css/main.css'],
+  css: ['@fontsource-variable/onest/index.css', '~/assets/css/main.css'],
   // The page is the same for everyone, so build it once and serve it as a static file
   routeRules: { '/': { prerender: true } },
   app: {
@@ -29,8 +29,8 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: description },
-        { name: 'color-scheme', content: 'dark' },
-        { name: 'theme-color', content: '#0a0d12' },
+        { name: 'color-scheme', content: 'light' },
+        { name: 'theme-color', content: '#ffffff' },
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: siteUrl },
         { property: 'og:title', content: title },

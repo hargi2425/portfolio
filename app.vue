@@ -11,11 +11,10 @@ if (useRequestURL().pathname !== '/') {
     <SiteHeader />
     <main id="main">
       <HeroSection />
-      <ProjectsSection />
-      <AiSection />
+      <ProductsSection />
+      <WorkSection />
+      <ServicesSection />
       <AboutSection />
-      <ExperienceSection />
-      <SkillsSection />
       <ContactSection />
     </main>
     <SiteFooter />
@@ -23,6 +22,6 @@ if (useRequestURL().pathname !== '/') {
 </template>
 
 <style>
-.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--bg); }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: #fff; }
 .skip-link:focus { left: 8px; }
 </style>

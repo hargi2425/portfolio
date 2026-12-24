@@ -5,17 +5,14 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer>
-    <div class="wrap row">
-      <p>© {{ year }} {{ profile.name }}, {{ profile.role }}</p>
-      <p>Built with Nuxt and Vue</p>
-      <a href="#top">Back to top</a>
-    </div>
+  <footer class="wrap">
+    <p>© {{ year }} {{ profile.name }}</p>
+    <p>{{ profile.location }}</p>
+    <a href="#top">Back to top</a>
   </footer>
 </template>
 
 <style scoped>
-footer { padding: 22px var(--gutter); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
-.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; padding-block: 28px 36px; color: var(--muted); font-size: 0.95rem; }
 a { padding: 10px 0; color: var(--ink); }
 </style>

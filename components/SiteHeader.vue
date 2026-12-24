@@ -3,12 +3,10 @@ import { profile } from '~/data/profile'
 
 const open = ref(false)
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#ai', label: 'AI' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#work', label: 'Experience' },
+  { href: '#services', label: 'Services' },
   { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
 ]
 
 // Highlight the section being read
@@ -33,7 +31,7 @@ onBeforeUnmount(() => watcher?.disconnect())
   <header class="header" @keydown.esc="open = false">
     <div class="wrap bar">
       <a href="#top" class="brand" @click="open = false">
-        <img src="/favicon.svg" alt="" width="28" height="28">{{ profile.name }}
+        {{ profile.name }}
       </a>
 
       <button type="button" class="btn menu-btn" :aria-expanded="open" aria-controls="site-nav" @click="open = !open">
@@ -49,31 +47,28 @@ onBeforeUnmount(() => watcher?.disconnect())
           :aria-current="current === l.href ? 'location' : undefined"
           @click="open = false"
         >{{ l.label }}</a>
-        <a class="btn resume" :href="profile.resumeFile" download><AppIcon name="download" class="down" />Resume</a>
+        <a class="btn btn-main talk" href="#contact" @click="open = false">Contact</a>
       </nav>
     </div>
   </header>
 </template>
 
 <style scoped>
-.header { position: sticky; top: 0; z-index: 50; padding-inline: var(--gutter); background: rgb(10 13 18 / 0.86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 11px; min-height: 44px; color: var(--ink); font-weight: 650; font-size: 1.08rem; text-decoration: none; }
-.nav { display: flex; align-items: center; gap: 2px; }
-.link { padding: 9px 13px; border-radius: 8px; color: var(--muted); font-size: 0.98rem; text-decoration: none; transition: color 0.2s, background 0.2s; }
+.header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0.9); backdrop-filter: blur(14px); }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+.brand { display: flex; align-items: center; min-height: 44px; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.025em; text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 6px; }
+.link { padding: 10px 12px; color: var(--muted); font-size: 0.98rem; text-decoration: none; transition: color 0.2s; }
 .link:hover, .link[aria-current] { color: var(--ink); }
-.link[aria-current] { background: var(--panel-2); }
-.resume { min-height: 42px; margin-left: 12px; padding: 6px 16px; }
-.menu-btn { display: none; min-height: 44px; padding: 6px 16px; }
+.talk { min-height: 44px; margin-left: 12px; padding: 8px 20px; }
+.menu-btn { display: none; min-height: 44px; padding: 8px 18px; }
 
 @media (max-width: 860px) {
+  .bar { min-height: 68px; }
   .menu-btn { display: inline-flex; }
-  .nav {
-    display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch;
-    padding: 10px var(--gutter) 24px; background: var(--bg); border-bottom: 1px solid var(--line-strong); box-shadow: 0 30px 40px rgb(0 0 0 / 0.5);
-  }
+  .nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 4px var(--gutter) 26px; background: #fff; box-shadow: 0 40px 50px rgb(17 32 58 / 0.14); }
   .nav.open { display: flex; }
-  .link { padding: 12px; font-size: 1.1rem; }
-  .resume { min-height: 48px; margin: 12px 0 0; }
+  .link { padding: 13px 0; color: var(--ink); font-size: 1.2rem; }
+  .talk { min-height: 50px; margin: 12px 0 0; }
 }
 </style>
